@@ -65,7 +65,7 @@ public:
 
   bool isNeighbour(THcShowerHit* hit1);
   void show();
-  bool operator<(THcShowerHit rhs) const;
+  bool operator<(const THcShowerHit& rhs) const;
 
   //  ClassDef(THcShowerHit,0);
 };
@@ -73,9 +73,21 @@ public:
 
 //____________________________________________________________________________
 
+// Order hit pointers by the hits they point to (column, then row), not by
+// address. Heap addresses change from run to run, so a pointer-ordered set
+// made the cluster order, the floating-point sums over a cluster, and hence
+// the track-to-cluster match depend on memory layout: replaying the same data
+// twice gave different calorimeter results in a few events.
+//
+struct THcShowerHitPtrLess {
+  bool operator()(const THcShowerHit* a, const THcShowerHit* b) const {
+    return *a < *b;
+  }
+};
+
 // Container (collection) of hits and its iterator.
 //
-typedef set<THcShowerHit*> THcShowerHitSet;
+typedef set<THcShowerHit*, THcShowerHitPtrLess> THcShowerHitSet;
 typedef THcShowerHitSet::iterator THcShowerHitIt;
 
 typedef THcShowerHitSet THcShowerCluster;

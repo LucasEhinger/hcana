@@ -53,7 +53,7 @@ void THcShowerHit::show() {
 //____________________________________________________________________________
   // Define < operator in order to fill in set of hits in a sorted manner.
   //
-bool THcShowerHit::operator<(THcShowerHit rhs) const {
+bool THcShowerHit::operator<(const THcShowerHit& rhs) const {
   if (fCol != rhs.fCol)
     return fCol < rhs.fCol;
   else
